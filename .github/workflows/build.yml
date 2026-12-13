@@ -10,9 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.0'
+          flutter-version: '3.27.4'
           channel: 'stable'
       - run: flutter create . --project-name radiolink_pro --platforms=android
       - run: flutter pub get
@@ -28,9 +32,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.0'
+          flutter-version: '3.27.4'
           channel: 'stable'
-      - run: flutter create . --platforms=windows
+      - run: flutter create . --project-name radiolink_pro --platforms=windows
       - run: flutter pub get
       - run: flutter build windows --release
       - uses: actions/upload-artifact@v4
